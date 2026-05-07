@@ -1,8 +1,11 @@
 import axios from 'axios';
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
-});
+const rawUrl = import.meta.env.VITE_API_URL;
+const baseURL = rawUrl
+  ? (rawUrl.startsWith('http') ? `${rawUrl}/api` : `https://${rawUrl}/api`)
+  : '/api';
+
+const api = axios.create({ baseURL });
 
 export const getMembers = () => api.get('/members').then(r => r.data);
 export const addMember = (data) => api.post('/members', data).then(r => r.data);
